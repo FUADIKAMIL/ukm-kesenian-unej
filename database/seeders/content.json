@@ -1,0 +1,239 @@
+[
+  {
+    "id": "hero-foto-1",
+    "section": "hero",
+    "slug": "foto-1",
+    "title": "Foto 1",
+    "summary": "",
+    "image": "/images/hero-1.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "hero-foto-2",
+    "section": "hero",
+    "slug": "foto-2",
+    "title": "Foto 2",
+    "summary": "",
+    "image": "/images/hero-2.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "hero-foto-3",
+    "section": "hero",
+    "slug": "foto-3",
+    "title": "Foto 3",
+    "summary": "",
+    "image": "/images/hero-3.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "hero-foto-4",
+    "section": "hero",
+    "slug": "foto-4",
+    "title": "Foto 4",
+    "summary": "",
+    "image": "/images/hero-4.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "hero-foto-5",
+    "section": "hero",
+    "slug": "foto-5",
+    "title": "Foto 5",
+    "summary": "",
+    "image": "/images/hero-5.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "profil-utama",
+    "section": "profil",
+    "slug": "utama",
+    "title": "UKM Kesenian UNEJ",
+    "summary": "UKM Kesenian Universitas Jember adalah wadah mahasiswa untuk belajar dan berproses dalam berbagai bidang seni, dari tari dan karawitan hingga teater dan penulisan kreatif.",
+    "image": "/images/hero-1.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {
+      "visi": "Aktualisasi berkesenian yang kreatif, inovatif, progresif, serta peka terhadap realitas sosial.",
+      "misi": "Menjadi wahana pengembangan potensi seni dan budaya."
+    }
+  },
+  {
+    "id": "bidang-fotografi-videografi",
+    "section": "bidang",
+    "slug": "fotografi-videografi",
+    "title": "Fotografi & Videografi",
+    "summary": "Fotografi dan videografi untuk mendokumentasikan peristiwa.",
+    "image": "/images/bidang-fotografi.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "bidang-karawitan",
+    "section": "bidang",
+    "slug": "karawitan",
+    "title": "Karawitan",
+    "summary": "Mengenal gamelan dan mengolah bunyinya dalam karawitan.",
+    "image": "/images/bidang-karawitan.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "bidang-musik",
+    "section": "bidang",
+    "slug": "musik",
+    "title": "Musik",
+    "summary": "Mengeksplorasi berbagai genre musik.",
+    "image": "/images/bidang-musik.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "bidang-seni-rupa",
+    "section": "bidang",
+    "slug": "seni-rupa",
+    "title": "Seni Rupa",
+    "summary": "Mengembangkan gagasan melalui karya seni rupa.",
+    "image": "/images/bidang-seni-rupa.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "bidang-tari",
+    "section": "bidang",
+    "slug": "tari",
+    "title": "Tari",
+    "summary": "Mempelajari ragam gerak dan koreografi.",
+    "image": "/images/bidang-tari.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "bidang-teater",
+    "section": "bidang",
+    "slug": "teater",
+    "title": "Teater",
+    "summary": "Mengolah tubuh, suara, dan cerita di panggung.",
+    "image": "/images/bidang-teater.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "bidang-penulisan-kreatif",
+    "section": "bidang",
+    "slug": "penulisan-kreatif",
+    "title": "Penulisan Kreatif",
+    "summary": "Mengembangkan cerita melalui penulisan kreatif.",
+    "image": "/images/bidang-penulisan-kreatif.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "berita-festival-patrol",
+    "section": "berita",
+    "slug": "festival-patrol",
+    "title": "Sembilan tim meramaikan Festival Musik Patrol 2026",
+    "summary": "UNEJ kembali menggelar Festival Musik Patrol pada Maret 2026.",
+    "image": "/images/musik.jpg",
+    "body": "Festival pada 7 Maret 2026 diikuti delapan tim perwakilan masyarakat dan satu tim mahasiswa UNEJ.",
+    "status": "published",
+    "date": "",
+    "metadata": {
+      "url": "https://unej.ac.id/blog/2026/03/09/jaga-identitas-lokal-unej-konsisten-lestarikan-musik-patrol-jember-selama-26-tahun/"
+    }
+  },
+  {
+    "id": "galeri-gerak-tari",
+    "section": "galeri",
+    "slug": "gerak-tari",
+    "title": "Eksplorasi gerak tari",
+    "summary": "Cuplikan video Tari Asmara Putri Kirana dari kanal YouTube UKM Kesenian UNEJ.",
+    "image": "/images/tari.jpg",
+    "body": "Cuplikan video Tari Asmara Putri Kirana dari kanal YouTube UKM Kesenian UNEJ.",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "galeri-bunyi-gamelan",
+    "section": "galeri",
+    "slug": "bunyi-gamelan",
+    "title": "Bunyi gamelan",
+    "summary": "Cuplikan video Lancaran Gugur Gunung & Prau Layar dari kanal YouTube UKM Kesenian UNEJ.",
+    "image": "/images/musik.jpg",
+    "body": "Cuplikan video Lancaran Gugur Gunung & Prau Layar dari kanal YouTube UKM Kesenian UNEJ.",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "galeri-panggung-teater",
+    "section": "galeri",
+    "slug": "panggung-teater",
+    "title": "Di balik panggung",
+    "summary": "Foto ilustrasi pertunjukan teater oleh Hossein Nasr (Unsplash).",
+    "image": "/images/teater.jpg",
+    "body": "Foto ilustrasi pertunjukan teater oleh Hossein Nasr (Unsplash).",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "rekrutmen-informasi",
+    "section": "rekrutmen",
+    "slug": "informasi",
+    "title": "Info bergabung",
+    "summary": "Tertarik berproses bersama UKM Kesenian UNEJ?",
+    "image": "",
+    "body": "Jadwal dan ketentuan penerimaan anggota akan diumumkan oleh pengurus. Pantau kanal resmi UKM untuk informasi terbaru.",
+    "status": "published",
+    "date": "",
+    "metadata": {}
+  },
+  {
+    "id": "pengaturan-utama",
+    "section": "pengaturan",
+    "slug": "utama",
+    "title": "UKM Kesenian UNEJ",
+    "summary": "Di sini kita bermain, tapi tidak main-main.",
+    "image": "/images/hero-1.jpg",
+    "body": "",
+    "status": "published",
+    "date": "",
+    "metadata": {
+      "heroTitle": "Salam Budaya!",
+      "email": "ukmkunej@gmail.com",
+      "instagram": "ukmkesenian_unej"
+    }
+  }
+]
