@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "regions": ["fra1"],
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.9.0"
@@ -8,6 +9,9 @@
   "routes": [
     {
       "src": "/(images/.*|fonts/.*|fonts\\.css|site\\.css|sections\\.css|admin\\.css|glass\\.css|site\\.js)",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000, immutable"
+      },
       "dest": "/public/$1"
     },
     {
