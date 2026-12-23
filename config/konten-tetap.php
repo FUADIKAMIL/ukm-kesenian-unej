@@ -114,7 +114,7 @@ return array (
       'humasName' => 'Dani',
       'humasPhone' => '081252691113',
       'humasName2' => 'David',
-      'humasPhone2' => '',
+      'humasPhone2' => '082131048608',
       'perkapName' => 'Yovie',
       'perkapPhone' => '082131048608',
       'perkapName2' => 'Shakyra',
