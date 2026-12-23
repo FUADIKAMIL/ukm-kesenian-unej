@@ -77,9 +77,9 @@
   {
     "id": "bidang-fotografi-videografi",
     "section": "bidang",
-    "slug": "fotografi-videografi",
-    "title": "Fotografi & Videografi",
-    "summary": "Fotografi dan videografi untuk mendokumentasikan peristiwa.",
+    "slug": "fotografi",
+    "title": "Fotografi",
+    "summary": "Fotografi untuk mendokumentasikan peristiwa.",
     "image": "/images/bidang-fotografi.jpg",
     "body": "",
     "status": "published",

@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration {
     private array $descriptions = [
-        'fotografi-videografi' => ['Mengabadikan momen dan bercerita lewat gambar.', 'Fotografi dan videografi untuk mendokumentasikan peristiwa.'],
+        'fotografi' => ['Mengabadikan momen dan bercerita lewat gambar.', 'Fotografi dan videografi untuk mendokumentasikan peristiwa.'],
         'karawitan' => ['Mengenal dan mengolah bunyi gamelan bersama.', 'Mengenal gamelan dan mengolah bunyinya dalam karawitan.'],
         'musik' => ['Mengeksplorasi berbagai warna dan genre musik.', 'Mengeksplorasi berbagai genre musik.'],
         'seni-rupa' => ['Mengembangkan gagasan melalui karya visual.', 'Mengembangkan gagasan melalui karya seni rupa.'],

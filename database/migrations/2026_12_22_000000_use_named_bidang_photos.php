@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration {
     private array $photos = [
-        'fotografi-videografi' => ['/images/tari.jpg', '/images/bidang-fotografi.jpg'],
+        'fotografi' => ['/images/tari.jpg', '/images/bidang-fotografi.jpg'],
         'karawitan' => ['/images/musik.jpg', '/images/bidang-karawitan.jpg'],
         'musik' => ['/images/musik.jpg', '/images/bidang-musik.jpg'],
         'seni-rupa' => ['/images/seni-rupa.jpg', '/images/bidang-seni-rupa.jpg'],
