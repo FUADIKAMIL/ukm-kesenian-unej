@@ -106,11 +106,19 @@ return array (
     'body' => '',
     'image' => '/images/hero-1.jpg',
     'date' => NULL,
-    'metadata' => 
+    'metadata' =>  
     array (
       'heroTitle' => 'Salam Budaya!',
       'email' => 'ukmkunej@gmail.com',
       'instagram' => 'ukmkesenian_unej',
+      'humasName' => 'Dani F.',
+      'humasPhone' => '081252691113',
+      'humasName2' => 'M. David D. A.',
+      'humasPhone2' => '',
+      'perkapName' => 'Yovie Rachmadi',
+      'perkapPhone' => '082131048608',
+      'perkapName2' => 'Shakyra A. Z.',
+      'perkapPhone2' => '08970856800',
     ),
     'status' => 'published',
     'created_at' => '2026-12-20 05:31:17',
