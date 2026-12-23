@@ -34,14 +34,22 @@ $socials = [
 <section class="footer-column">
 <h2>Kontak</h2>
 @foreach(['Humas'=>'humas','Perkap'=>'perkap'] as $label=>$key)
+@foreach(['', '2'] as $suffix)
+@php
+$personName = $meta[$key.'Name'.$suffix] ?? null;
+$personPhone = $meta[$key.'Phone'.$suffix] ?? null;
+@endphp
+@if($suffix === '' || $personName || $personPhone)
 <div class="footer-person">
-<p>{{$label}}@if(!empty($meta[$key.'Name'])) · {{$meta[$key.'Name']}}@endif</p>
-@if(!empty($meta[$key.'Phone']))
-<a href="tel:{{preg_replace('/[^+0-9]/','',$meta[$key.'Phone'])}}">{{$meta[$key.'Phone']}}</a>
+<p>{{$label}}@if($personName) · {{$personName}}@endif</p>
+@if($personPhone)
+<a href="tel:{{preg_replace('/[^+0-9]/','',$personPhone)}}">{{$personPhone}}</a>
 @else
 <p>Nomor belum diisi</p>
 @endif
 </div>
+@endif
+@endforeach
 @endforeach
 </section>
 </div>
