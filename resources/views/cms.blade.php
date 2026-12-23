@@ -45,8 +45,8 @@
 @elseif($section==='media')
 @forelse($media as $file)
 <form method="post" action="/masboy/media" class="admin-row">@csrf
-<img width="96" src="/storage/{{$file}}" alt=""><input readonly value="/storage/{{$file}}">
-<input type="hidden" name="file" value="{{$file}}"><button onclick="return confirm('Hapus gambar ini?')">Hapus</button></form>
+<img width="96" src="{{$file['url']}}" alt=""><input readonly value="{{$file['url']}}">
+<input type="hidden" name="file" value="{{$file['name']}}"><button onclick="return confirm('Hapus gambar ini?')">Hapus</button></form>
 @empty<p>Belum ada gambar yang diunggah.</p>@endforelse
 @elseif($edit)
 <form class="form-grid" action="/masboy/{{$section}}/simpan{{$edit->exists?'/'.$edit->id:''}}" method="post" enctype="multipart/form-data">

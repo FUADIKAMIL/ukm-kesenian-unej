@@ -28,6 +28,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'supabase' => [
+        'url' => rtrim((string) env('SUPABASE_URL', ''), '/'),
+        'key' => env('SUPABASE_SERVICE_ROLE_KEY'),
+        'bucket' => env('SUPABASE_STORAGE_BUCKET', 'media'),
+    ],
+
     'youtube' => ['channel' => env('YOUTUBE_CHANNEL_ID', 'UCulZTkyrDiKcAjPHVIbtx_g'), 'key' => env('YOUTUBE_API_KEY')],
 
     'slack' => [
