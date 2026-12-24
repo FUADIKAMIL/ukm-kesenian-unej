@@ -112,11 +112,9 @@ return array (
       'email' => 'ukmkunej@gmail.com',
       'instagram' => 'ukmkesenian_unej',
       'humasName' => 'Dani & David',
-      'humasPhone' => '081252691113
-      082131048608',
+      'humasPhone' => '081252691113     082131048608',
       'perkapName' => 'Yovie & Shakyra',
-      'perkapPhone' => '082131048608
-      08970856800',
+      'perkapPhone' => '082131048608     08970856800',
     ),
     'status' => 'published',
     'created_at' => '2026-12-20 05:31:17',
