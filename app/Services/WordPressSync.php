@@ -63,7 +63,7 @@ class WordPressSync
             $summary = Str::limit(Str::squish($excerpt !== '' ? $excerpt : $body), 220);
             $images = $this->extractImages($post, $htmlContent);
             $image = $images[0] ?? null;
-            $extraPhotos = count($images) > 1 ? array_slice($images, 1) : [];
+            $safeHtml = $this->sanitizeHtml($htmlContent);
             $date = !empty($post['date']) ? substr((string) $post['date'], 0, 10) : null;
             $link = (string) ($post['link'] ?? '');
 
@@ -83,7 +83,7 @@ class WordPressSync
                 'url' => $link !== '' ? $link : null,
                 'source' => 'wordpress',
                 'wp_id' => isset($post['id']) ? (string) $post['id'] : null,
-                'photos' => $extraPhotos !== [] ? $extraPhotos : null,
+                'html' => $safeHtml !== '' ? $safeHtml : null,
             ]);
             $item->save();
             $count++;
