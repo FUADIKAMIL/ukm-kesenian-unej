@@ -40,23 +40,36 @@ class YouTubeSync
             if ($id = $content->video()) $existing[$id] = $content;
         }
         $count = 0;
-        foreach ($videos as [$id,$title,$description,$date]) {
-            if (!preg_match('/^[\w-]{11}$/D', $id) || !$title) continue;
-            $item = Content::firstOrNew(['section'=>'karya','slug'=>'youtube-'.$id]);
-            if (!$item->exists && isset($existing[$id])) $item = $existing[$id];
-            if (!$key && ($item->metadata['source'] ?? null) === 'youtube_api') continue;
-            if (!$item->exists) $item->status = 'published';
-            $item->title = mb_substr($title,0,200);
-            $item->summary = mb_substr($description,0,220);
+        foreach ($videos as [$id, $title, $description, $date]) {
+            if (!preg_match('/^[\w-]{11}$/D', $id) || !$title) {
+                continue;
+            }
+
+            if (
+                isset($existing[$id])
+                || Content::where('section', 'karya')->where('slug', 'youtube-' . $id)->exists()
+            ) {
+                continue;
+            }
+
+            $item = new Content();
+            $item->section = 'karya';
+            $item->slug = 'youtube-' . $id;
+            $item->status = 'published';
+            $item->title = mb_substr($title, 0, 200);
+            $item->summary = mb_substr($description, 0, 220);
             $item->body = $description;
-            $item->image = 'https://i.ytimg.com/vi/'.$id.'/hqdefault.jpg';
-            $item->date = $date ? substr($date,0,10) : null;
-            $item->metadata = ['url'=>'https://www.youtube.com/watch?v='.$id, 'source'=>$key ? 'youtube_api' : 'youtube_feed'];
+            $item->image = 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg';
+            $item->date = $date ? substr($date, 0, 10) : null;
+            $item->metadata = [
+                'url' => 'https://www.youtube.com/watch?v=' . $id,
+                'source' => $key ? 'youtube_api' : 'youtube_feed',
+            ];
             $item->save();
+            $existing[$id] = $item;
             $count++;
         }
+
         return $count;
     }
 }
-
-

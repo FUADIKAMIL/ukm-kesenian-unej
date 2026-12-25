@@ -112,6 +112,9 @@ $fields = match($section) {
 @foreach($items as $item)
 <div class="admin-row"><div><strong>{{$item->title}}</strong> · {{$item->status==='published'?'Terbit':'Draf'}}</div>
 <div class="admin-actions"><a href="/masboy/{{$section}}/{{$item->id}}">Edit</a>
+@if($section==='berita')
+<form method="post" action="/masboy/berita/pindah-karya/{{$item->id}}">@csrf<button onclick="return confirm('Pindahkan berita ini ke Kegiatan?')">Pindah ke Kegiatan</button></form>
+@endif
 <form method="post" action="/masboy/{{$section}}/hapus/{{$item->id}}">@csrf<button onclick="return confirm('Hapus konten ini?')">Hapus</button></form></div></div>
 @endforeach
 @endif

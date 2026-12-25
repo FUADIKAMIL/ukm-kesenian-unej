@@ -65,6 +65,23 @@ class WordPressSync
         }
 
         $count = 0;
+
+        $existingRows = Content::select(['slug', 'metadata'])
+            ->whereIn('section', ['berita', 'karya'])
+            ->get();
+
+        $existingSlugs = $existingRows->pluck('slug')->flip();
+        $existingWpKeys = [];
+        foreach ($existingRows as $row) {
+            $meta = $row->metadata ?? [];
+            if (!empty($meta['wp_site']) && !empty($meta['wp_id'])) {
+                $existingWpKeys[$meta['wp_site'] . ':' . $meta['wp_id']] = true;
+            }
+            if (!empty($meta['url'])) {
+                $existingWpKeys['url:' . $meta['url']] = true;
+            }
+        }
+
         foreach ($posts as $post) {
             if (!is_array($post)) {
                 continue;
@@ -76,12 +93,22 @@ class WordPressSync
                 continue;
             }
 
-            $htmlContent = (string) ($post['content']['rendered'] ?? '');
-            $htmlExcerpt = preg_replace('~<a[^>]*class=["\'][^"\']*more-link[^"\']*["\'][^>]*>.*?</a>~is', '', (string) ($post['excerpt']['rendered'] ?? '')) ?? '';
-
             $slug = $isPrimary
                 ? mb_substr('wp-' . $wpSlug, 0, 160)
                 : mb_substr('wp-' . $hostPrefix . '-' . $wpSlug, 0, 160);
+            $link = (string) ($post['link'] ?? '');
+            $wpKey = isset($post['id']) ? $host . ':' . $post['id'] : null;
+
+            if (
+                $existingSlugs->has($slug)
+                || ($wpKey && isset($existingWpKeys[$wpKey]))
+                || ($link !== '' && isset($existingWpKeys['url:' . $link]))
+            ) {
+                continue;
+            }
+
+            $htmlContent = (string) ($post['content']['rendered'] ?? '');
+            $htmlExcerpt = preg_replace('~<a[^>]*class=["\'][^"\']*more-link[^"\']*["\'][^>]*>.*?</a>~is', '', (string) ($post['excerpt']['rendered'] ?? '')) ?? '';
 
             $body = $this->toPlainText($htmlContent);
             $excerpt = $this->toPlainText($htmlExcerpt);
@@ -90,13 +117,11 @@ class WordPressSync
             $image = $images[0] ?? null;
             $safeHtml = $this->sanitizeHtml($htmlContent);
             $date = !empty($post['date']) ? substr((string) $post['date'], 0, 10) : null;
-            $link = (string) ($post['link'] ?? '');
 
-            $item = Content::firstOrNew(['section' => 'berita', 'slug' => $slug]);
-            if (!$item->exists) {
-                $item->status = 'published';
-            }
-
+            $item = new Content();
+            $item->section = 'berita';
+            $item->slug = $slug;
+            $item->status = 'published';
             $item->title = mb_substr($rawTitle, 0, 200);
             $item->summary = $summary;
             $item->body = $body;
@@ -112,6 +137,14 @@ class WordPressSync
                 'html' => $safeHtml !== '' ? $safeHtml : null,
             ]);
             $item->save();
+
+            $existingSlugs->put($slug, true);
+            if ($wpKey) {
+                $existingWpKeys[$wpKey] = true;
+            }
+            if ($link !== '') {
+                $existingWpKeys['url:' . $link] = true;
+            }
             $count++;
         }
 

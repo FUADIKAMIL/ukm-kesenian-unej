@@ -16,6 +16,7 @@ Route::prefix('masboy')->controller(CmsController::class)->group(function(){
         Route::post('media','deleteMedia');
         Route::post('{section}/simpan/{id?}','save')->whereNumber('id');
         Route::post('{section}/hapus/{id}','delete')->whereNumber('id');
+        Route::post('berita/pindah-karya/{id}', 'moveToKarya')->whereNumber('id');
         Route::get('{section}/{id?}','index');
     });
 });
@@ -39,8 +40,10 @@ Route::get('/{section?}/{slug?}',function(Request $request, ?string $section=nul
         $all->put($item->section,$group);
     }
     if ($all->has('karya')) {
-        $all->put('karya', $all->get('karya')->filter(fn($i)=>($i->metadata['source'] ?? null)==='youtube_api')
-            ->sortByDesc(fn($i)=>[($i->date ?? $i->created_at)->format('Y-m-d'),$i->id])->values());
+        $all->put('karya', $all->get('karya')
+            ->filter(fn ($i) => ($i->metadata['source'] ?? null) === 'youtube_api' || !empty($i->metadata['moved_from']))
+            ->sortByDesc(fn ($i) => [($i->date ?? $i->created_at)->format('Y-m-d'), $i->id])
+            ->values());
     }
     $today=now('Asia/Jakarta')->toDateString();
     if ($all->has('agenda')) {
