@@ -147,7 +147,9 @@
  .board-row .board-role{font-size:.75rem;overflow-wrap:anywhere}
 }
 
+.wp-content { white-space: normal; }
+.wp-content p { margin: 0 0 1rem; }
+.wp-content p:empty { display: none; }
 .wp-content figure { margin: 1.5rem 0; }
 .wp-content img { max-width: 100%; height: auto; border-radius: 12px; display: block; }
 .wp-content figcaption { font-size: 0.9rem; opacity: 0.75; margin-top: 0.5rem; }
-.wp-content p { margin: 0 0 1rem; }
