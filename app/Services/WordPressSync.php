@@ -67,7 +67,7 @@ class WordPressSync
         $count = 0;
 
         $existingRows = Content::select(['slug', 'metadata'])
-            ->whereIn('section', ['berita', 'karya'])
+            ->whereIn('section', ['berita', 'galeri'])
             ->get();
 
         $existingSlugs = $existingRows->pluck('slug')->flip();

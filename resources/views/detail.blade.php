@@ -1,4 +1,4 @@
-@php($wpHtml = (in_array($section, ['berita', 'karya'], true) && !empty($detail->metadata['html'])) ? $detail->metadata['html'] : null)
+@php($wpHtml = (in_array($section, ['berita', 'galeri'], true) && !empty($detail->metadata['html'])) ? $detail->metadata['html'] : null)
 <a class="text-link" href="/{{\App\Models\Content::publicPath($section)}}">← {{$labels[$section]}}</a>
 <span class="eyebrow detail-kicker">{{$labels[$section]}}</span>
 <h1>{{$detail->title}}</h1>

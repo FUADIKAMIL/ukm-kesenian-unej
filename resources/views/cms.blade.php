@@ -35,7 +35,8 @@
 </form>
 @endif
 @if($section==='berita')
-<form method="post" action="/masboy/wordpress-sync" class="admin-actions">
+<form method="post" action="/masboy/berita/pindah-galeri/{{$item->id}}">@csrf<button onclick="return confirm('Pindahkan berita ini ke Galeri Karya?')">Pindah ke Karya</button></form>
+@endif
 @csrf
 <button class="button primary">Sinkronkan WordPress</button>
 </form>

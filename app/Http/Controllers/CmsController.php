@@ -167,26 +167,26 @@ class CmsController extends Controller
         return back()->with('notice', 'Akses diperbarui.');
     }
 
-    public function moveToKarya(int $id)
+    public function moveToGaleri(int $id)
     {
         $this->check();
         $item = Content::where('section', 'berita')->findOrFail($id);
 
         $slug = $item->slug;
         $counter = 2;
-        while (Content::where('section', 'karya')->where('slug', $slug)->exists()) {
+        while (Content::where('section', 'galeri')->where('slug', $slug)->exists()) {
             $slug = mb_substr($item->slug, 0, 150) . '-' . $counter++;
         }
 
         $meta = $item->metadata ?? [];
         $meta['moved_from'] = 'berita';
 
-        $item->section = 'karya';
+        $item->section = 'galeri';
         $item->slug = $slug;
         $item->metadata = $meta;
         $item->save();
 
-        return redirect('/masboy/berita')->with('notice', 'Berita dipindahkan ke Kegiatan.');
+        return redirect('/masboy/berita')->with('notice', 'Berita dipindahkan ke Galeri Karya.');
     }
 
     public function deleteMedia(Request $r, MediaStorage $storage)
