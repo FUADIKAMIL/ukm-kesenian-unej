@@ -2,7 +2,7 @@
 <html lang="id" style="--wine:#183b80;--gold:#f2d34f;--green:#16704a;--on-primary:white">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Pengurus · UKM Kesenian UNEJ</title>
-<link rel="icon" href="/images/ukm-logo.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=7"><link rel="stylesheet" href="/admin.css?v=3"><link rel="stylesheet" href="/glass.css?v=1"></head>
+<link rel="icon" href="/images/ukm-logo.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=7"><link rel="stylesheet" href="/admin.css?v=4"><link rel="stylesheet" href="/glass.css?v=1"></head>
 <body class="admin-shell">
 @if(!$section)
 <form class="login-box form-grid" method="post" action="/masboy/login">
@@ -28,23 +28,30 @@
 @foreach($errors->all() as $error)<p class="error">{{$error}}</p>@endforeach
 <div class="admin-panel">
 @if(!$edit)
-<form method="get" action="/masboy/{{$section}}" class="admin-actions">
-<input type="search" name="q" value="{{$q ?? ''}}" placeholder="Cari di {{$labels[$section]}}...">
-<button class="button primary">Cari</button>
-@if(!empty($q))<a class="text-link" href="/masboy/{{$section}}">Reset</a>@endif
-</form>
-@endif
+<div class="admin-toolbar">
+<div class="admin-toolbar-actions">
 @if($section==='karya')
-<form method="post" action="/masboy/youtube-sync" class="admin-actions">
+<form method="post" action="/masboy/youtube-sync">
 @csrf
 <button class="button primary">Sinkronkan YouTube</button>
 </form>
 @endif
 @if($section==='berita')
-<form method="post" action="/masboy/wordpress-sync" class="admin-actions">
+<form method="post" action="/masboy/wordpress-sync">
 @csrf
 <button class="button primary">Sinkronkan WordPress</button>
 </form>
+@endif
+@if(!in_array($section, ['pengaturan', 'pengguna', 'media'], true) || ($section==='pengaturan' && $items->isEmpty()))
+<a href="/masboy/{{$section}}/baru" class="button primary">Tambah konten</a>
+@endif
+</div>
+<form method="get" action="/masboy/{{$section}}" class="admin-search">
+<input type="search" name="q" value="{{$q ?? ''}}" placeholder="Cari di {{$labels[$section]}}...">
+<button class="button primary">Cari</button>
+@if(!empty($q))<a class="text-link" href="/masboy/{{$section}}">Reset</a>@endif
+</form>
+</div>
 @endif
 @if($section==='pengguna')
 @foreach($users as $u)<p>{{$u->email}} · {{$u->role}}</p>@endforeach
@@ -114,10 +121,13 @@ $fields = match($section) {
 @endforeach
 </div>
 @endif
-@if($section!=='pengaturan'||$items->isEmpty())<a href="/masboy/{{$section}}/baru" class="button primary">Tambah konten</a>@endif
+@if($section!=='pengaturan'||$items->isEmpty())@endif
 @foreach($items as $item)
-<div class="admin-row"><div><strong>{{$item->title}}</strong> · {{$item->date?->translatedFormat('j M Y') ?? 'Tanpa tanggal'}} · {{$item->status==='published'?'Terbit':'Draf'}}</div>
-<div class="admin-row"><div><strong>{{$item->title}}</strong> · {{$item->status==='published'?'Terbit':'Draf'}}</div>
+<div class="admin-row">
+<div class="admin-item-info">
+<strong>{{$item->title}}</strong>
+<small>{{$item->date?->translatedFormat('j M Y') ?? 'Tanpa tanggal'}} · {{$item->status==='published'?'Terbit':'Draf'}}</small>
+</div>
 <div class="admin-actions"><a href="/masboy/{{$section}}/{{$item->id}}">Edit</a>
 @if($section==='berita')
 <form method="post" action="/masboy/berita/pindah-galeri/{{$item->id}}">@csrf<button onclick="return confirm('Pindahkan berita ini ke Galeri Karya?')">Pindah ke Karya</button></form>
