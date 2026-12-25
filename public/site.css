@@ -178,4 +178,18 @@ body:has(.public-page) .nav-join{color:var(--gold)}
 
 .admin-panel .primary{display:inline-block;background:var(--wine);color:white;border-radius:5px;padding:10px 16px}.admin-row input{min-width:0}.admin-main h1{overflow-wrap:anywhere}
 
-
+.content-card {
+  min-width: 0;
+  overflow: hidden;
+}
+.content-card h3,
+.content-card p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.content-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

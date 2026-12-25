@@ -57,12 +57,34 @@ class CmsController extends Controller
         $this->check();
         $labels = array_diff_key(Content::SECTIONS, array_flip(['hero', 'profil', 'pengaturan'])) + ['media' => 'Media', 'pengguna' => 'Pengguna'];
         abort_unless(isset($labels[$section]), 404);
+
+        $q = trim((string) request('q', ''));
         $query = Content::where('section', $section);
         $edit = $id === 'baru' ? new Content : ($id ? (clone $query)->findOrFail($id) : null);
-        $items = $query->orderByDesc('id')->get();
-        $users = $section === 'pengguna' ? User::all() : [];
-        $media = $section === 'media' ? $storage->list() : [];
-        return view('cms', compact('section', 'labels', 'items', 'edit', 'users', 'media'));
+
+        $items = collect();
+        if (!in_array($section, ['pengguna', 'media'], true)) {
+            $items = $query->get()
+                ->when($q !== '', fn ($col) => $col->filter(
+                    fn ($i) => mb_stripos($i->title . ' ' . $i->summary . ' ' . $i->slug, $q) !== false
+                ))
+                ->sortByDesc(fn ($i) => [($i->date ?? $i->created_at)?->format('Y-m-d') ?? '0000-00-00', $i->id])
+                ->values();
+        }
+
+        $users = $section === 'pengguna'
+            ? User::all()->when($q !== '', fn ($col) => $col->filter(
+                fn ($u) => mb_stripos($u->email . ' ' . $u->name, $q) !== false
+            ))->values()
+            : [];
+
+        $media = $section === 'media'
+            ? collect($storage->list())->when($q !== '', fn ($col) => $col->filter(
+                fn ($f) => mb_stripos($f['name'] . ' ' . $f['url'], $q) !== false
+            ))->values()->all()
+            : [];
+
+        return view('cms', compact('section', 'labels', 'items', 'edit', 'users', 'media', 'q'));
     }
 
     public function save(Request $r, MediaStorage $storage, string $section, ?int $id = null)

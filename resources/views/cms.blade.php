@@ -27,6 +27,13 @@
 @if(session('notice'))<p class="notice">{{session('notice')}}</p>@endif
 @foreach($errors->all() as $error)<p class="error">{{$error}}</p>@endforeach
 <div class="admin-panel">
+@if(!$edit)
+<form method="get" action="/masboy/{{$section}}" class="admin-actions">
+<input type="search" name="q" value="{{$q ?? ''}}" placeholder="Cari di {{$labels[$section]}}...">
+<button class="button primary">Cari</button>
+@if(!empty($q))<a class="text-link" href="/masboy/{{$section}}">Reset</a>@endif
+</form>
+@endif
 @if($section==='karya')
 <form method="post" action="/masboy/youtube-sync" class="admin-actions">
 @csrf
@@ -109,6 +116,7 @@ $fields = match($section) {
 @endif
 @if($section!=='pengaturan'||$items->isEmpty())<a href="/masboy/{{$section}}/baru" class="button primary">Tambah konten</a>@endif
 @foreach($items as $item)
+<div class="admin-row"><div><strong>{{$item->title}}</strong> · {{$item->date?->translatedFormat('j M Y') ?? 'Tanpa tanggal'}} · {{$item->status==='published'?'Terbit':'Draf'}}</div>
 <div class="admin-row"><div><strong>{{$item->title}}</strong> · {{$item->status==='published'?'Terbit':'Draf'}}</div>
 <div class="admin-actions"><a href="/masboy/{{$section}}/{{$item->id}}">Edit</a>
 @if($section==='berita')

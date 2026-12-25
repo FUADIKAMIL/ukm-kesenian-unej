@@ -7,7 +7,7 @@ $colors=array_replace(\App\Models\Content::COLORS,array_filter($meta,fn($v)=>is_
 <html lang="id" style="--wine:{{$colors['primary']}};--gold:{{$colors['highlight']}};--green:{{$colors['green']}};--red:{{$colors['red']}};--on-gold:#141414;--on-primary:white">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $detail->title ?? ($labels[$section] ?? 'Beranda') }} · {{$brand}}</title>
-<link rel="icon" href="{{$logo}}"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=8"><link rel="stylesheet" href="/sections.css?v=12"><script defer src="/site.js?v=10"></script><link rel="stylesheet" href="/glass.css?v=1"></head>
+<link rel="icon" href="{{$logo}}"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=9"><link rel="stylesheet" href="/sections.css?v=12"><script defer src="/site.js?v=10"></script><link rel="stylesheet" href="/glass.css?v=1"></head>
 <body>
 <a class="skip-link" href="#main-content">Langsung ke isi</a>
 <header class="site-header {{$section?'':'over-photo'}}"><div class="nav-wrap">
