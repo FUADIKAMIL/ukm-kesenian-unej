@@ -36,6 +36,13 @@ return [
 
     'youtube' => ['channel' => env('YOUTUBE_CHANNEL_ID', 'UCulZTkyrDiKcAjPHVIbtx_g'), 'key' => env('YOUTUBE_API_KEY')],
 
+    'wordpress' => [
+        'url' => rtrim((string) env('WORDPRESS_URL', ''), '/'),
+        'username' => env('WORDPRESS_USERNAME'),
+        'password' => env('WORDPRESS_APP_PASSWORD'),
+        'per_page' => (int) env('WORDPRESS_PER_PAGE', 20),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

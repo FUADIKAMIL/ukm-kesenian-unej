@@ -11,6 +11,9 @@ Artisan::command('ukm:editor {email}', function(){
     $user->save();
     $this->info('Editor dibuat.');
 });
+Artisan::command('ukm:wordpress-sync', function (\App\Services\WordPressSync $sync) {
+    $this->info('Artikel WordPress disinkronkan: ' . $sync->run());
+});
 
 require __DIR__.'/youtube.php';
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Content;
 use App\Models\User;
 use App\Services\MediaStorage;
+use App\Services\WordPressSync;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -190,6 +191,18 @@ class CmsController extends Controller
         } catch (\Throwable $e) {
             report($e);
             return back()->withErrors(['file' => $e->getMessage()]);
+        }
+    }
+
+    public function wordpressSync(WordPressSync $sync)
+    {
+        $this->check();
+        try {
+            $count = $sync->run();
+            return back()->with('notice', "Sinkronisasi WordPress selesai. $count artikel diproses.");
+        } catch (\Throwable $e) {
+            report($e);
+            return back()->withErrors(['wordpress' => $e->getMessage()]);
         }
     }
 }

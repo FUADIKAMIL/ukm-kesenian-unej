@@ -34,6 +34,12 @@
 <button class="button primary">Sinkronkan YouTube</button>
 </form>
 @endif
+@if($section==='berita')
+<form method="post" action="/masboy/wordpress-sync" class="admin-actions">
+@csrf
+<button class="button primary">Sinkronkan WordPress</button>
+</form>
+@endif
 @if($section==='pengguna')
 @foreach($users as $u)<p>{{$u->email}} · {{$u->role}}</p>@endforeach
 <form class="form-grid" method="post" action="/masboy/pengguna">
@@ -112,15 +118,3 @@ $fields = match($section) {
 </div></main></div>
 @endif
 </body></html>
-
-
-
-
-
-
-
-
-
-
-
-

@@ -11,6 +11,7 @@ Route::prefix('masboy')->controller(CmsController::class)->group(function(){
     Route::middleware('auth')->group(function(){
         Route::post('logout','logout');
         Route::post('youtube-sync','youtubeSync');
+        Route::post('wordpress-sync', 'wordpressSync');
         Route::post('pengguna','users');
         Route::post('media','deleteMedia');
         Route::post('{section}/simpan/{id?}','save')->whereNumber('id');
