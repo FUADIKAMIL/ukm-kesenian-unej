@@ -19,9 +19,9 @@
 <section class="detail-block"><h2>{{$label}}</h2><p class="body-text">{{$detail->metadata[$key]}}</p></section>
 @endif
 @endforeach
-@if($section==='galeri')
+@if(in_array($section, ['galeri', 'berita'], true) && !empty($detail->metadata['photos']))
 <div class="album-grid" data-album>
-@foreach($detail->metadata['photos'] ?? [] as $photo)
+@foreach($detail->metadata['photos'] as $photo)
 <a href="{{$photo}}" data-album-photo><img src="{{$photo}}" loading="lazy" alt="{{$detail->title}}"></a>
 @endforeach
 </div>
@@ -31,7 +31,7 @@
 @endif
 
 
-@if($section==='galeri' && !empty($detail->metadata['photos']))
+@if(in_array($section, ['galeri', 'berita'], true) && !empty($detail->metadata['photos']))
 <dialog class="album-viewer" aria-label="Foto album">
 <button type="button" data-close aria-label="Tutup">Tutup ×</button>
 <img alt="{{$detail->title}}">

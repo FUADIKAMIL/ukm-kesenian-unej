@@ -61,7 +61,9 @@ class WordPressSync
             $body = $this->toPlainText($htmlContent);
             $excerpt = $this->toPlainText($htmlExcerpt);
             $summary = Str::limit(Str::squish($excerpt !== '' ? $excerpt : $body), 220);
-            $image = $this->extractFeaturedImage($post, $htmlContent);
+            $images = $this->extractImages($post, $htmlContent);
+            $image = $images[0] ?? null;
+            $extraPhotos = count($images) > 1 ? array_slice($images, 1) : [];
             $date = !empty($post['date']) ? substr((string) $post['date'], 0, 10) : null;
             $link = (string) ($post['link'] ?? '');
 
@@ -81,6 +83,7 @@ class WordPressSync
                 'url' => $link !== '' ? $link : null,
                 'source' => 'wordpress',
                 'wp_id' => isset($post['id']) ? (string) $post['id'] : null,
+                'photos' => $extraPhotos !== [] ? $extraPhotos : null,
             ]);
             $item->save();
             $count++;
@@ -99,8 +102,11 @@ class WordPressSync
         return "{$baseUrl}/wp-json/wp/v2/posts";
     }
 
-    private function extractFeaturedImage(array $post, string $htmlContent): ?string
+    /** @return array<int, string> */
+    private function extractImages(array $post, string $htmlContent): array
     {
+        $images = [];
+
         $candidates = [
             $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? null,
             $post['jetpack_featured_media_url'] ?? null,
@@ -108,15 +114,17 @@ class WordPressSync
 
         foreach ($candidates as $url) {
             if (is_string($url) && str_starts_with($url, 'https://')) {
-                return $url;
+                $images[] = html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
             }
         }
 
-        if (preg_match('~<img[^>]+src=["\'](https://[^"\']+)["\']~i', $htmlContent, $m)) {
-            return html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (preg_match_all('~<img[^>]+src=["\'](https://[^"\']+)["\']~i', $htmlContent, $matches)) {
+            foreach ($matches[1] as $url) {
+                $images[] = html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
         }
 
-        return null;
+        return array_values(array_unique($images));
     }
 
     private function toPlainText(string $html): string
