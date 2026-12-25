@@ -14,7 +14,7 @@ class CmsController extends Controller
 {
     private function check(): void
     {
-        abort_unless(auth()->user()?->role === 'editor', 403);
+        abort_unless(Auth::user()?->role === 'editor', 403);
     }
 
     public function login()
@@ -134,6 +134,14 @@ class CmsController extends Controller
             $data['metadata']['source'] = $item->metadata['source'];
         }
 
+        if (in_array($section, ['berita', 'galeri'], true) && $item->exists) {
+            foreach (['source', 'wp_site', 'wp_id', 'html', 'moved_from'] as $keepKey) {
+                if (isset($item->metadata[$keepKey])) {
+                    $data['metadata'][$keepKey] = $item->metadata[$keepKey];
+                }
+            }
+        }
+
         $item->fill($data);
         $item->section = $section;
         $item->save();
@@ -144,7 +152,7 @@ class CmsController extends Controller
     public function delete(string $section, int $id)
     {
         $this->check();
-        abort_if(in_array($section, ['hero', 'profil', 'pengaturan'], true), 403);
+        abort_if($user->id === Auth::id(), 403);
         Content::where('section', $section)->findOrFail($id)->delete();
         return back()->with('notice', 'Konten dihapus.');
     }
