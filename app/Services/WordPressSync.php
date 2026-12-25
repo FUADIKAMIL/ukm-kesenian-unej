@@ -139,4 +139,89 @@ class WordPressSync
 
         return trim($text);
     }
+
+    private function sanitizeHtml(string $html): string
+    {
+        if (trim($html) === '') {
+            return '';
+        }
+
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        libxml_use_internal_errors(true);
+        $dom->loadHTML(
+            '<?xml encoding="utf-8" ?><div id="wp-root">' . $html . '</div>',
+            LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+        );
+        libxml_clear_errors();
+
+        $allowed = ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'ul', 'ol', 'li', 'blockquote', 'figure', 'figcaption', 'img', 'a'];
+        $cleanNode = function (\DOMNode $node) use (&$cleanNode, $allowed): void {
+            for ($i = $node->childNodes->length - 1; $i >= 0; $i--) {
+                $child = $node->childNodes->item($i);
+                if (!$child) {
+                    continue;
+                }
+                if ($child instanceof \DOMElement) {
+                    $tag = strtolower($child->tagName);
+                    if (in_array($tag, ['script', 'style', 'iframe', 'object', 'embed'], true)) {
+                        $node->removeChild($child);
+                        continue;
+                    }
+                    if (!in_array($tag, $allowed, true)) {
+                        $cleanNode($child);
+                        while ($child->firstChild) {
+                            $node->insertBefore($child->firstChild, $child);
+                        }
+                        $node->removeChild($child);
+                        continue;
+                    }
+
+                    $keepAttrs = [];
+                    if ($tag === 'img') {
+                        $src = html_entity_decode($child->getAttribute('src'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                        if (!str_starts_with($src, 'https://')) {
+                            $node->removeChild($child);
+                            continue;
+                        }
+                        $keepAttrs = [
+                            'src' => $src,
+                            'alt' => $child->getAttribute('alt'),
+                            'loading' => 'lazy',
+                        ];
+                    } elseif ($tag === 'a') {
+                        $href = html_entity_decode($child->getAttribute('href'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                        if (preg_match('~^https?://~i', $href)) {
+                            $keepAttrs = [
+                                'href' => $href,
+                                'target' => '_blank',
+                                'rel' => 'noopener noreferrer',
+                            ];
+                        }
+                    }
+
+                    while ($child->attributes->length > 0) {
+                        $child->removeAttributeNode($child->attributes->item(0));
+                    }
+                    foreach ($keepAttrs as $name => $value) {
+                        $child->setAttribute($name, $value);
+                    }
+
+                    $cleanNode($child);
+                }
+            }
+        };
+
+        $root = $dom->getElementById('wp-root');
+        if (!$root) {
+            return '';
+        }
+
+        $cleanNode($root);
+        $output = '';
+        foreach ($root->childNodes as $child) {
+            $output .= $dom->saveHTML($child);
+        }
+
+        return trim($output);
+    }
 }
