@@ -11,12 +11,34 @@ class WordPressSync
 {
     public function run(): int
     {
-        $baseUrl = rtrim((string) config('services.wordpress.url', ''), '/');
-        if ($baseUrl === '' || !str_starts_with($baseUrl, 'http')) {
-            throw new RuntimeException('WORDPRESS_URL belum diisi atau harus diawali https://.');
+        $urls = config('services.wordpress.urls', []);
+        if (!is_array($urls) || $urls === []) {
+            $single = rtrim((string) config('services.wordpress.url', ''), '/');
+            $urls = $single !== '' ? [$single] : [];
         }
 
+        if ($urls === []) {
+            throw new RuntimeException('WORDPRESS_URL belum diisi.');
+        }
+
+        $total = 0;
+        foreach (array_values($urls) as $index => $baseUrl) {
+            if (!is_string($baseUrl) || !str_starts_with($baseUrl, 'http')) {
+                throw new RuntimeException("URL WordPress tidak valid: {$baseUrl} (harus diawali https://).");
+            }
+            $total += $this->syncSite($baseUrl, $index === 0);
+        }
+
+        return $total;
+    }
+
+    private function syncSite(string $baseUrl, bool $isPrimary): int
+    {
         $endpoint = $this->resolveEndpoint($baseUrl);
+        $host = strtolower((string) (parse_url($baseUrl, PHP_URL_HOST) ?: 'site'));
+        $hostPrefix = Str::slug(preg_replace('~\.wordpress\.com$~', '', $host) ?: $host);
+        $hostPrefix = mb_substr($hostPrefix, 0, 24);
+
         $perPage = max(1, min((int) config('services.wordpress.per_page', 20), 50));
         $username = config('services.wordpress.username');
         $password = config('services.wordpress.password');
@@ -34,12 +56,12 @@ class WordPressSync
         ]);
 
         if ($response->failed()) {
-            throw new RuntimeException('Gagal mengambil data dari WordPress (HTTP ' . $response->status() . ').');
+            throw new RuntimeException("Gagal mengambil data dari {$host} (HTTP {$response->status()}).");
         }
 
         $posts = $response->json();
         if (!is_array($posts)) {
-            throw new RuntimeException('Format respons WordPress tidak valid.');
+            throw new RuntimeException("Format respons dari {$host} tidak valid.");
         }
 
         $count = 0;
@@ -57,7 +79,10 @@ class WordPressSync
             $htmlContent = (string) ($post['content']['rendered'] ?? '');
             $htmlExcerpt = preg_replace('~<a[^>]*class=["\'][^"\']*more-link[^"\']*["\'][^>]*>.*?</a>~is', '', (string) ($post['excerpt']['rendered'] ?? '')) ?? '';
 
-            $slug = mb_substr('wp-' . $wpSlug, 0, 160);
+            $slug = $isPrimary
+                ? mb_substr('wp-' . $wpSlug, 0, 160)
+                : mb_substr('wp-' . $hostPrefix . '-' . $wpSlug, 0, 160);
+
             $body = $this->toPlainText($htmlContent);
             $excerpt = $this->toPlainText($htmlExcerpt);
             $summary = Str::limit(Str::squish($excerpt !== '' ? $excerpt : $body), 220);
@@ -82,6 +107,7 @@ class WordPressSync
             $item->metadata = array_filter([
                 'url' => $link !== '' ? $link : null,
                 'source' => 'wordpress',
+                'wp_site' => $host,
                 'wp_id' => isset($post['id']) ? (string) $post['id'] : null,
                 'html' => $safeHtml !== '' ? $safeHtml : null,
             ]);

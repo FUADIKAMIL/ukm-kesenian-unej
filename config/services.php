@@ -37,7 +37,13 @@ return [
     'youtube' => ['channel' => env('YOUTUBE_CHANNEL_ID', 'UCulZTkyrDiKcAjPHVIbtx_g'), 'key' => env('YOUTUBE_API_KEY')],
 
     'wordpress' => [
-        'url' => rtrim((string) env('WORDPRESS_URL', ''), '/'),
+        'urls' => array_values(array_filter(array_map(
+            fn ($u) => rtrim(trim((string) $u), '/'),
+            [
+                env('WORDPRESS_URL', ''),
+                env('WORDPRESS_URL_2', ''),
+            ]
+        ))),
         'username' => env('WORDPRESS_USERNAME'),
         'password' => env('WORDPRESS_APP_PASSWORD'),
         'per_page' => (int) env('WORDPRESS_PER_PAGE', 20),
