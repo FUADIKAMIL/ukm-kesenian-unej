@@ -39,7 +39,7 @@ class WordPressSync
         $hostPrefix = Str::slug(preg_replace('~\.wordpress\.com$~', '', $host) ?: $host);
         $hostPrefix = mb_substr($hostPrefix, 0, 24);
 
-        $perPage = max(1, min((int) config('services.wordpress.per_page', 20), 50));
+        $perPage = max(1, min((int) config('services.wordpress.per_page', 50), 50));
         $username = config('services.wordpress.username');
         $password = config('services.wordpress.password');
 
@@ -48,21 +48,32 @@ class WordPressSync
             $client = $client->withBasicAuth((string) $username, (string) $password);
         }
 
-        $response = $client->get($endpoint, [
-            '_embed' => 1,
-            'per_page' => $perPage,
-            'page' => 1,
-            'status' => 'publish',
-        ]);
+        $posts = [];
+        $page = 1;
+        $totalPages = 1;
+        do {
+            $response = $client->get($endpoint, [
+                '_embed' => 1,
+                'per_page' => $perPage,
+                'page' => $page,
+                'status' => 'publish',
+            ]);
 
-        if ($response->failed()) {
-            throw new RuntimeException("Gagal mengambil data dari {$host} (HTTP {$response->status()}).");
-        }
+            if ($response->failed()) {
+                throw new RuntimeException("Gagal mengambil data dari {$host} halaman {$page} (HTTP {$response->status()}).");
+            }
 
-        $posts = $response->json();
-        if (!is_array($posts)) {
-            throw new RuntimeException("Format respons dari {$host} tidak valid.");
-        }
+            $chunk = $response->json();
+            if (!is_array($chunk) || $chunk === []) {
+                break;
+            }
+
+            $posts = array_merge($posts, $chunk);
+            if ($page === 1) {
+                $totalPages = max(1, (int) ($response->header('X-WP-TotalPages') ?: 1));
+            }
+            $page++;
+        } while ($page <= $totalPages);
 
         $count = 0;
 
