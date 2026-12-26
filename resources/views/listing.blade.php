@@ -27,18 +27,15 @@
 @endif
 @endif
 @elseif($section==='galeri')
-<div class="bidang-filter-grid" role="navigation" aria-label="Filter bidang galeri karya">
-<a href="/galeri-karya" class="bidang-filter-card {{empty($activeBidang)?'is-active':''}}">
-<strong>Semua Karya</strong>
-<span>{{$bidangCounts['all'] ?? 0}} karya</span>
-</a>
+<form method="get" action="/galeri-karya" class="bidang-dropdown-wrap">
+<label for="filter-bidang">Bidang</label>
+<select id="filter-bidang" name="bidang" onchange="this.form.submit()">
+<option value="">Semua Karya</option>
 @foreach($galeriBidang as $bSlug => $bCfg)
-<a href="/galeri-karya?bidang={{$bSlug}}" class="bidang-filter-card {{($activeBidang ?? '')===$bSlug?'is-active':''}}">
-<strong>{{$bCfg['label']}}</strong>
-<span>{{$bidangCounts[$bSlug] ?? 0}} karya</span>
-</a>
+<option value="{{$bSlug}}" @selected(($activeBidang ?? '')===$bSlug)>{{$bCfg['label']}}</option>
 @endforeach
-</div>
+</select>
+</form>
 @if($items->isEmpty())
 <p class="empty">Belum ada karya untuk bidang ini.</p>
 @else
