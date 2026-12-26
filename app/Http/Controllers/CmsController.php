@@ -1,11 +1,12 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Content;
 use App\Models\User;
 use App\Services\MediaStorage;
 use App\Services\WordPressSync;
-use App\Http\Controllers\CmsController;
+use App\Support\BidangClassifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -116,7 +117,7 @@ class CmsController extends Controller
             'photos.*' => 'image|mimes:jpg,jpeg,png,webp|max:4096',
             'remove_photos' => 'nullable|array',
             'remove_photos.*' => 'integer|min:0',
-            'metadata' => 'array:url,email,instagram,address,logo,heroTitle,heroDescription,primary,highlight,green,red,sejarah,visi,misi,struktur,lokasi,waktu,persyaratan,kontak,facebook,discord,humasName,humasPhone,perkapName,perkapPhone,urutan,posisi',
+            'metadata' => 'array:url,email,instagram,address,logo,heroTitle,heroDescription,primary,highlight,green,red,sejarah,visi,misi,struktur,lokasi,waktu,persyaratan,kontak,facebook,discord,humasName,humasPhone,perkapName,perkapPhone,urutan,posisi,bidang',
             'metadata.*' => 'nullable|string|max:2000',
             'metadata.url' => 'nullable|url:http,https',
             'metadata.email' => 'nullable|email',
@@ -125,7 +126,6 @@ class CmsController extends Controller
             'metadata.humasPhone' => ['nullable', 'regex:/^[+0-9 ()-]{6,30}$/'],
             'metadata.perkapPhone' => ['nullable', 'regex:/^[+0-9 ()-]{6,30}$/'],
             'metadata.logo' => ['nullable', 'regex:~^(https://|/images/|/storage/media/)~'],
-            'metadata' => 'array:url,email,instagram,address,logo,heroTitle,heroDescription,primary,highlight,green,red,sejarah,visi,misi,struktur,lokasi,waktu,persyaratan,kontak,facebook,discord,humasName,humasPhone,perkapName,perkapPhone,urutan,posisi,bidang',
         ]);
 
         try {
@@ -185,7 +185,7 @@ class CmsController extends Controller
     public function delete(string $section, int $id)
     {
         $this->check();
-        abort_if($user->id === Auth::id(), 403);
+        abort_if(in_array($section, ['hero', 'profil', 'pengaturan'], true), 403);
         Content::where('section', $section)->findOrFail($id)->delete();
         return back()->with('notice', 'Konten dihapus.');
     }
@@ -195,7 +195,7 @@ class CmsController extends Controller
         $this->check();
         $data = $r->validate(['email' => 'required|email', 'role' => 'required|in:editor,remove', 'password' => 'nullable|string|min:12']);
         $user = User::firstOrNew(['email' => $data['email']]);
-        abort_if($user->id === auth()->id(), 403);
+        abort_if($user->id === Auth::id(), 403);
         if ($data['role'] === 'remove') {
             if ($user->exists) $user->delete();
         } else {
@@ -219,8 +219,6 @@ class CmsController extends Controller
             $slug = mb_substr($item->slug, 0, 150) . '-' . $counter++;
         }
 
-        $meta = $item->metadata ?? [];
-        $meta['moved_from'] = 'berita';
         $meta = $item->metadata ?? [];
         $meta['moved_from'] = 'berita';
         $meta['bidang'] = BidangClassifier::detect($item->title, $slug, $item->body ?? '');

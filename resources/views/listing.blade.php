@@ -14,6 +14,18 @@
 </select></label>
 <button class="button dark">Cari</button><a class="text-link" href="/kegiatan">Reset</a>
 </form>
+@if($items->isEmpty())
+<p class="empty">Tidak ada kegiatan yang sesuai.</p>
+@else
+@include('cards')
+@if(method_exists($items, 'hasPages') && $items->hasPages())
+<nav class="pagination" aria-label="Halaman kegiatan">
+@if($items->previousPageUrl())<a href="{{$items->previousPageUrl()}}">← Sebelumnya</a>@endif
+<span>Halaman {{$items->currentPage()}} dari {{$items->lastPage()}}</span>
+@if($items->nextPageUrl())<a href="{{$items->nextPageUrl()}}">Berikutnya →</a>@endif
+</nav>
+@endif
+@endif
 @elseif($section==='galeri')
 <div class="bidang-filter-grid" role="navigation" aria-label="Filter bidang galeri karya">
 <a href="/galeri-karya" class="bidang-filter-card {{empty($activeBidang)?'is-active':''}}">
@@ -31,15 +43,6 @@
 <p class="empty">Belum ada karya untuk bidang ini.</p>
 @else
 @include('cards')
-@endif
-@if($items->isEmpty())<p class="empty">Tidak ada kegiatan yang sesuai.</p>
-@else
-@include('cards')
-@if($items->hasPages())<nav class="pagination" aria-label="Halaman kegiatan">
-@if($items->previousPageUrl())<a href="{{$items->previousPageUrl()}}">← Sebelumnya</a>@endif
-<span>Halaman {{$items->currentPage()}} dari {{$items->lastPage()}}</span>
-@if($items->nextPageUrl())<a href="{{$items->nextPageUrl()}}">Berikutnya →</a>@endif
-</nav>@endif
 @endif
 @elseif($section==='profil')
 @php($profile=$items->first())
@@ -99,5 +102,3 @@
 @include('cards')
 @endif
 @endif
-
-
