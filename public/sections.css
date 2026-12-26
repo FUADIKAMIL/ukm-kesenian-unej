@@ -190,3 +190,55 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.bidang-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.bidang-filter-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.bidang-filter-card strong {
+  font-weight: 600;
+}
+
+.bidang-filter-card span {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.bidang-filter-card:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.bidang-filter-card.is-active {
+  background: var(--gold, #f2d34f);
+  border-color: var(--gold, #f2d34f);
+  color: #141926;
+}
+
+.bidang-filter-card.is-active span {
+  background: rgba(20, 25, 38, 0.14);
+  color: #141926;
+}
