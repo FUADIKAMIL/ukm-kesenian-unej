@@ -103,6 +103,13 @@ $fields = match($section) {
 @foreach($edit->metadata['photos'] ?? [] as $index=>$photo)
 <label><img width="120" src="{{$photo}}" alt=""><span><input type="checkbox" name="remove_photos[]" value="{{$index}}"> Keluarkan dari album</span></label>
 @endforeach
+<label>Bidang karya (kosongkan untuk deteksi otomatis)
+<select name="metadata[bidang]">
+<option value="">Otomatis (deteksi dari judul / slug / isi)</option>
+@foreach(config('ukm.galeri_bidang', []) as $bSlug => $bCfg)
+<option value="{{$bSlug}}" @selected(old('metadata.bidang', $edit->metadata['bidang'] ?? '') === $bSlug)>{{$bCfg['label']}}</option>
+@endforeach
+</select></label>
 <label>Tambah foto album (maks. 12 per unggahan, 4 MB per foto)<input type="file" name="photos[]" multiple accept="image/png,image/jpeg,image/webp"></label>
 @endif
 @if($edit->image)<img width="180" src="{{$edit->image}}" alt="">@endif
@@ -126,7 +133,11 @@ $fields = match($section) {
 <div class="admin-row">
 <div class="admin-item-info">
 <strong>{{$item->title}}</strong>
-<small>{{$item->date?->translatedFormat('j M Y') ?? 'Tanpa tanggal'}} · {{$item->status==='published'?'Terbit':'Draf'}}</small>
+<small>
+{{$item->date?->translatedFormat('j M Y') ?? 'Tanpa tanggal'}}
+@if($section==='galeri') · {{config('ukm.galeri_bidang.'.($item->metadata['bidang'] ?? '').'.label', 'Belum ada bidang')}}@endif
+· {{$item->status==='published'?'Terbit':'Draf'}}
+</small>
 </div>
 <div class="admin-actions"><a href="/masboy/{{$section}}/{{$item->id}}">Edit</a>
 @if($section==='berita')

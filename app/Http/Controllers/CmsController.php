@@ -5,6 +5,7 @@ use App\Models\Content;
 use App\Models\User;
 use App\Services\MediaStorage;
 use App\Services\WordPressSync;
+use App\Http\Controllers\CmsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -124,6 +125,7 @@ class CmsController extends Controller
             'metadata.humasPhone' => ['nullable', 'regex:/^[+0-9 ()-]{6,30}$/'],
             'metadata.perkapPhone' => ['nullable', 'regex:/^[+0-9 ()-]{6,30}$/'],
             'metadata.logo' => ['nullable', 'regex:~^(https://|/images/|/storage/media/)~'],
+            'metadata' => 'array:url,email,instagram,address,logo,heroTitle,heroDescription,primary,highlight,green,red,sejarah,visi,misi,struktur,lokasi,waktu,persyaratan,kontak,facebook,discord,humasName,humasPhone,perkapName,perkapPhone,urutan,posisi,bidang',
         ]);
 
         try {
@@ -161,6 +163,15 @@ class CmsController extends Controller
                 if (isset($item->metadata[$keepKey])) {
                     $data['metadata'][$keepKey] = $item->metadata[$keepKey];
                 }
+            }
+        }
+
+        if ($section === 'galeri') {
+            $chosenBidang = $data['metadata']['bidang'] ?? '';
+            $validBidang = array_keys(config('ukm.galeri_bidang', []));
+            if ($chosenBidang === '' || !in_array($chosenBidang, $validBidang, true)) {
+                $detected = BidangClassifier::detect($data['title'], $data['slug'], $data['body'] ?? '');
+                $data['metadata']['bidang'] = $detected ?: null;
             }
         }
 
@@ -210,6 +221,9 @@ class CmsController extends Controller
 
         $meta = $item->metadata ?? [];
         $meta['moved_from'] = 'berita';
+        $meta = $item->metadata ?? [];
+        $meta['moved_from'] = 'berita';
+        $meta['bidang'] = BidangClassifier::detect($item->title, $slug, $item->body ?? '');
 
         $item->section = 'galeri';
         $item->slug = $slug;

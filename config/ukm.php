@@ -31,4 +31,13 @@ return [
         ['koor-musik','koor-seni-rupa','koor-tari'],
         ['koor-teater','koor-penulisan'],
     ],
+    'galeri_bidang' => [
+        'fotografi' => ['label' => 'Fotografi', 'keywords' => ['fotografi', 'foto', 'photo', 'kamera', 'potret', 'lensa', 'videografi', 'hunting']],
+        'karawitan' => ['label' => 'Karawitan', 'keywords' => ['karawitan', 'gamelan', 'gending', 'sinden', 'kendang', 'saron', 'bonang', 'gong', 'wayang']],
+        'musik' => ['label' => 'Musik', 'keywords' => ['musik', 'band', 'konser', 'akustik', 'lagu', 'vokal', 'gitar', 'drum', 'jamming']],
+        'seni-rupa' => ['label' => 'Seni Rupa', 'keywords' => ['seni rupa', 'lukis', 'lukisan', 'pameran', 'sketsa', 'mural', 'grafis', 'ilustrasi', 'patung', 'kaligrafi', 'kriya']],
+        'tari' => ['label' => 'Tari', 'keywords' => ['tari', 'penari', 'koreografi', 'dance', 'pendet', 'gandrung', 'remo', 'reog', 'beksan']],
+        'teater' => ['label' => 'Teater', 'keywords' => ['teater', 'drama', 'pentas', 'monolog', 'panggung', 'naskah', 'lakon', 'aktor', 'sutradara']],
+        'penulisan-kreatif' => ['label' => 'Penulisan Kreatif', 'keywords' => ['penulisan kreatif', 'puisi', 'cerpen', 'sastra', 'esai', 'essay', 'tulisan', 'karya tulis', 'antologi', 'literasi', 'sajak', 'prosa']],
+    ],
 ];

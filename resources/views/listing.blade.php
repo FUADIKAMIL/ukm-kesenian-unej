@@ -14,6 +14,24 @@
 </select></label>
 <button class="button dark">Cari</button><a class="text-link" href="/kegiatan">Reset</a>
 </form>
+@elseif($section==='galeri')
+<div class="bidang-filter-grid" role="navigation" aria-label="Filter bidang galeri karya">
+<a href="/galeri-karya" class="bidang-filter-card {{empty($activeBidang)?'is-active':''}}">
+<strong>Semua Karya</strong>
+<span>{{$bidangCounts['all'] ?? 0}} karya</span>
+</a>
+@foreach($galeriBidang as $bSlug => $bCfg)
+<a href="/galeri-karya?bidang={{$bSlug}}" class="bidang-filter-card {{($activeBidang ?? '')===$bSlug?'is-active':''}}">
+<strong>{{$bCfg['label']}}</strong>
+<span>{{$bidangCounts[$bSlug] ?? 0}} karya</span>
+</a>
+@endforeach
+</div>
+@if($items->isEmpty())
+<p class="empty">Belum ada karya untuk bidang ini.</p>
+@else
+@include('cards')
+@endif
 @if($items->isEmpty())<p class="empty">Tidak ada kegiatan yang sesuai.</p>
 @else
 @include('cards')

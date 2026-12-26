@@ -72,5 +72,32 @@ Route::get('/{section?}/{slug?}', function (Request $request, ?string $section =
         $items = new LengthAwarePaginator($items->forPage($page, 24)->values(), $items->count(), 24, $page,
             ['path' => $request->url(), 'query' => $request->query()]);
     }
-    return view('site', compact('section', 'labels', 'all', 'settings', 'meta', 'items', 'detail', 'years'));
+
+    $galeriBidang = config('ukm.galeri_bidang', []);
+    $activeBidang = '';
+    $bidangCounts = [];
+    if ($section === 'galeri' && !$slug) {
+        $bidangCounts['all'] = $items->count();
+        foreach (array_keys($galeriBidang) as $bSlug) {
+            $bidangCounts[$bSlug] = 0;
+        }
+        $items = $items->map(function ($i) use (&$bidangCounts, $galeriBidang) {
+            $b = $i->metadata['bidang'] ?? null;
+            if (!$b || !isset($galeriBidang[$b])) {
+                $b = \App\Support\BidangClassifier::detect($i->title, $i->slug, $i->body ?? '');
+            }
+            if ($b && isset($bidangCounts[$b])) {
+                $bidangCounts[$b]++;
+            }
+            $i->setAttribute('resolved_bidang', $b);
+            return $i;
+        });
+
+        $requestedBidang = (string) $request->query('bidang', '');
+        if ($requestedBidang !== '' && isset($galeriBidang[$requestedBidang])) {
+            $activeBidang = $requestedBidang;
+            $items = $items->filter(fn ($i) => $i->getAttribute('resolved_bidang') === $activeBidang)->values();
+        }
+    }
+    return view('site', compact('section','labels','all','settings','meta','items','detail','years','galeriBidang','activeBidang','bidangCounts'));
 });
